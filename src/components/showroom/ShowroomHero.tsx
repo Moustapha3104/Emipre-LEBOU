@@ -212,9 +212,9 @@ export function ShowroomHero({ activeCategory, onCategoryChange, onOpenProduct }
       {/* Filigrane typographique géant derrière le portant */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none"
+        className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center overflow-hidden select-none"
       >
-        <span className="font-display whitespace-nowrap text-[clamp(4.2rem,15vw,13.5rem)] font-semibold tracking-[0.08em] text-[#c9a86c]/[0.065]">
+        <span className="font-display block max-w-full overflow-hidden whitespace-nowrap px-4 text-center text-[clamp(3.25rem,13vw,11.5rem)] leading-none font-semibold tracking-[0.08em] text-[#c9a86c]/[0.09]">
           {activeCategory === 'TOUT' ? 'EMPIRE LEBUU' : activeCategory}
         </span>
       </div>
@@ -266,6 +266,15 @@ export function ShowroomHero({ activeCategory, onCategoryChange, onOpenProduct }
         onWheel={onWheel}
         className="relative z-10 min-h-0 flex-1 cursor-grab select-none active:cursor-grabbing"
       >
+        {/* Signature complète de la marque, toujours visible au-dessus du portant */}
+        <div className="pointer-events-none absolute top-3 left-1/2 z-[15] flex -translate-x-1/2 flex-col items-center md:top-5">
+          <img
+            src="/logo-transparent.png"
+            alt="Empire Lebuu"
+            className="h-12 w-auto max-w-[68vw] object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.55)] md:h-16"
+          />
+        </div>
+
         {webglSupported === null ? (
           <div className="flex h-full items-center justify-center">
             <div className="flex flex-col items-center gap-3">
