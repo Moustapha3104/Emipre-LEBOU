@@ -1,15 +1,31 @@
 {
-  "name": "empire-lebuu",
-  "version": "1.0.0",
+  "name": "empire-lebuu-showroom",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
-    "validate:content": "node scripts/validate-content.js",
-    "build": "npm run validate:content && node scripts/clean-output.js && eleventy && node scripts/optimize-images.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.0.6",
+    "@react-three/fiber": "^9.1.2",
+    "gsap": "^3.12.7",
+    "next": "^15.3.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.175.0"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.2",
-    "@11ty/gray-matter": "^1.0.0",
-    "markdown-it": "^14.1.0",
-    "sharp": "^0.35.5"
+    "@tailwindcss/postcss": "^4.1.4",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.175.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3"
   }
 }

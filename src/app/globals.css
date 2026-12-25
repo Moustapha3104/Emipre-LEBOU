@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+:root {
+  /* === Identité visuelle exacte Empire Lebuu === */
+  --el-bg: #0a0a0a;
+  --el-bg-elevated: #111111;
+  --el-surface: #1a1a1a;
+  --el-surface-soft: #141210;
+
+  --el-gold: #c9a86c;
+  --el-gold-light: #e0c38e;
+  --el-gold-dim: rgba(201, 168, 108, 0.14);
+  --el-gold-border: rgba(201, 168, 108, 0.18);
+  --el-gold-border-strong: rgba(201, 168, 108, 0.48);
+
+  --el-ivory: #f5f0eb;
+  --el-cream: #e8dfd3;
+  --el-sand: #e4d7c3;
+  --el-stone: #d3c7b7;
+
+  --el-muted: #a09585;
+  --el-muted-2: #9c9084;
+  --el-muted-3: #8a7f78;
+  --el-muted-4: #796f65;
+
+  --el-wa: #25d366;
+  --el-wa-bg: #1a2e1a;
+
+  /* Typographies */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@theme inline {
+  --color-obsidian: #0a0a0a;
+  --color-elevated: #111111;
+  --color-surface: #1a1a1a;
+  --color-gold: #c9a86c;
+  --color-gold-light: #e0c38e;
+  --color-ivory: #f5f0eb;
+  --color-cream: #e8dfd3;
+  --color-sand: #e4d7c3;
+  --color-muted: #a09585;
+  --color-muted-soft: #9c9084;
+  --color-muted-deep: #8a7f78;
+  --color-wa: #25d366;
+  --color-wa-dark: #1a2e1a;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--el-bg);
+  color: var(--el-ivory);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 168, 108, 0.25) transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: clip;
+  background-color: var(--el-bg);
+  color: var(--el-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 108, 0.28);
+  border-radius: 999px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--el-gold);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Grain subtil de showroom éditorial */
+.el-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: radial-gradient(rgba(245, 240, 235, 0.6) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Lignes éditoriales dorées */
+.el-hairline {
+  border-color: var(--el-gold-border);
+}
+
+.el-eyebrow {
+  color: var(--el-gold);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* === Animations CSS 3D de repli / cartes === */
+.perspective-1600 {
+  perspective: 1600px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes el-sway {
+  0%,
+  100% {
+    transform: rotateZ(-1.2deg);
+  }
+  50% {
+    transform: rotateZ(1.2deg);
+  }
+}
+
+.el-sway {
+  transform-origin: top center;
+  animation: el-sway var(--sway-dur, 5.5s) ease-in-out var(--sway-delay, 0s) infinite;
+}
+
+/* Boutons signature Empire Lebuu */
+.el-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.72rem 1.45rem;
+  background: var(--el-gold);
+  color: var(--el-bg);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid var(--el-gold);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  cursor: pointer;
+}
+
+.el-btn-gold:hover {
+  background: var(--el-gold-light);
+  border-color: var(--el-gold-light);
+}
+
+.el-btn-gold:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.el-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.72rem 1.35rem;
+  background: transparent;
+  color: var(--el-gold);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid var(--el-gold-border-strong);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.el-btn-outline:hover {
+  background: var(--el-gold);
+  color: var(--el-bg);
+  border-color: var(--el-gold);
+}
+
+.el-btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding: 0.75rem 1.4rem;
+  background: var(--el-wa-bg);
+  color: var(--el-wa);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid rgba(37, 211, 102, 0.42);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.el-btn-wa:hover {
+  background: var(--el-wa);
+  color: var(--el-bg);
+  border-color: var(--el-wa);
+}
+
+/* Barre métallique de rappel (panier / modale) */
+.el-metal-rail {
+  height: 3px;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(201, 168, 108, 0.12) 0%,
+    rgba(224, 195, 142, 0.85) 28%,
+    rgba(201, 168, 108, 0.45) 55%,
+    rgba(224, 195, 142, 0.9) 78%,
+    rgba(201, 168, 108, 0.15) 100%
+  );
+  box-shadow: 0 2px 10px rgba(201, 168, 108, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .el-sway {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,3 +1,7 @@
 node_modules/
 _site/
+.next/
+out/
 npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
